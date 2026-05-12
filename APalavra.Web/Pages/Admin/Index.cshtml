@@ -1,0 +1,29 @@
+@page
+@model APalavra.Web.Pages.Admin.IndexModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin,Editor")]
+@{
+    ViewData["Title"] = "Painel Admin";
+}
+
+<h1>Dashboard</h1>
+<div class="metrics-grid">
+    <div class="metric-card">📖 <strong>@Model.TotalPalavras</strong> Palavras</div>
+    <div class="metric-card">📁 <strong>@Model.TotalCategorias</strong> Categorias</div>
+    <div class="metric-card">💬 <strong>@Model.ComentariosPendentes</strong> Pendentes</div>
+</div>
+
+<div class="bottom-row">
+    <div class="recent-card">
+        <h2>Últimas Palavras</h2>
+        <ul>
+            @foreach (var p in Model.UltimasPalavras)
+            {
+                <li><a asp-page="/Admin/Palavras" asp-route-id="@p.Id">@p.Titulo</a> (@p.DataCriacao.ToString("dd/MM"))</li>
+            }
+        </ul>
+    </div>
+    <div class="shortcuts-card">
+        <a asp-page="/Admin/Palavras" asp-page-handler="Nova" class="shortcut-btn">➕ Nova Palavra</a>
+        <a asp-page="/Admin/Categorias" class="shortcut-btn">📁 Categorias</a>
+    </div>
+</div>

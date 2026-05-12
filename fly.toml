@@ -1,0 +1,30 @@
+app = "apalavra-standard"
+primary_region = "gru"
+kill_signal = "SIGINT"
+kill_timeout = 5
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ASPNETCORE_URLS = "http://0.0.0.0:8080"
+  DatabaseProvider = "SQLite"
+  ConnectionStrings__Default = "Data Source=/data/apalavra.db"
+
+[mounts]
+  source = "apalavra_data"
+  destination = "/data"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]

@@ -1,0 +1,20 @@
+@page
+@model APalavra.Web.Pages.Admin.LoginModel
+@{
+    ViewData["Title"] = "Acesso Admin";
+}
+
+<div class="login-card">
+    <h2>Acesso restrito</h2>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <p class="erro">E-mail ou senha inválidos.</p>
+    }
+    <form method="post">
+        <label for="email">E-mail</label>
+        <input asp-for="Email" type="email" id="email" required />
+        <label for="senha">Senha</label>
+        <input asp-for="Senha" type="password" id="senha" required />
+        <button type="submit">Entrar</button>
+    </form>
+</div>

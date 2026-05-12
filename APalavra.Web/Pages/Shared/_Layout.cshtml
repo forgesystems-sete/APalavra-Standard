@@ -1,0 +1,53 @@
+@{
+    var user = User;
+    bool isAuthenticated = user.Identity?.IsAuthenticated ?? false;
+    bool isAdmin = user.IsInRole("Admin");
+    string? userName = user.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — APalavra</title>
+    <link rel="stylesheet" href="~/css/app.css" />
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">APalavra</div>
+            <nav class="nav">
+                <a class="nav-item @(Context.Request.Path == "/" ? "active" : "")" href="/">🏠 Início</a>
+                <a class="nav-item @(Context.Request.Path.StartsWithSegments("/Palavra") ? "active" : "")" href="/Palavra">📖 Palavras</a>
+                <a class="nav-item @(Context.Request.Path.StartsWithSegments("/Livro") ? "active" : "")" href="/Livro">📚 Livro</a>
+                <a class="nav-item @(Context.Request.Path.StartsWithSegments("/Comunidade") ? "active" : "")" href="/Comunidade">💬 Comunidade</a>
+                <a class="nav-item @(Context.Request.Path.StartsWithSegments("/Sobre") ? "active" : "")" href="/Sobre">ℹ️ Sobre</a>
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                    @if (isAuthenticated)
+                    {
+                        <a class="nav-item" href="/Admin/Logout">🚪 Sair (@userName)</a>
+                    }
+                    else
+                    {
+                        <a class="nav-item" href="/Admin/Login">🔐 Entrar</a>
+                    }
+                </div>
+                @if (isAdmin)
+                {
+                    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                        <span style="font-size:11px; color:var(--muted); text-transform:uppercase;">Admin</span>
+                        <a class="nav-item" href="/Admin">Dashboard</a>
+                        <a class="nav-item" href="/Admin/Palavras">📖 Palavras</a>
+                        <a class="nav-item" href="/Admin/Categorias">📁 Categorias</a>
+                    </div>
+                }
+            </nav>
+        </aside>
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

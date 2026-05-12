@@ -1,0 +1,32 @@
+@page
+@model APalavra.Web.Pages.Livro.IndexModel
+@{
+    ViewData["Title"] = "Livro";
+}
+
+<h2 class="section-title">📖 Livro Completo</h2>
+<p class="intro">Leia todas as palavras em formato contínuo ou exporte para PDF.</p>
+
+<a asp-page-handler="ExportarPdf" class="btn-primary" style="margin-bottom:20px;">📄 Exportar PDF</a>
+
+@if (!Model.Palavras.Any())
+{
+    <p class="empty">Nenhuma palavra publicada ainda.</p>
+}
+else
+{
+    foreach (var p in Model.Palavras)
+    {
+        <div class="palavra">
+            <div class="marker"></div>
+            <div class="content">
+                <div class="titulo">@p.Titulo</div>
+                <div class="texto">@Html.Raw(p.Conteudo)</div>
+                <div class="meta">
+                    <span>@p.Categoria?.Nome</span>
+                    <span>@p.DataCriacao.ToString("dd/MM/yyyy")</span>
+                </div>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: apalavra-standard
+    env: docker
+    plan: free
+    buildCommand: dotnet publish -c Release -o out
+    startCommand: dotnet APalavra.Web.dll
+    healthCheckPath: /
+    envVars:
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:${PORT}
+      - key: DatabaseProvider
+        value: SQLite
+      - key: ConnectionStrings__Default
+        value: Data Source=/data/apalavra.db
+    disk:
+      name: sqlite-data
+      mountPath: /data
+      sizeGB: 1

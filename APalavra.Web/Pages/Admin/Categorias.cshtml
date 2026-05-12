@@ -1,0 +1,37 @@
+@page "/Admin/Categorias"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@model APalavra.Web.Pages.Admin.CategoriasModel
+@{
+    ViewData["Title"] = "Gerenciar Categorias";
+}
+
+<div class="content">
+    <h1 class="dash-title">📁 Categorias</h1>
+
+    <div class="form-card" style="max-width:600px; margin-bottom:20px;">
+        <form method="post" asp-page-handler="Adicionar">
+            <div class="input-group">
+                <label>Nova Categoria</label>
+                <input asp-for="NovaCategoria" placeholder="Nome da categoria" required />
+            </div>
+            <button type="submit" class="btn-primary">Adicionar</button>
+        </form>
+    </div>
+
+    <table>
+        <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+        <tbody>
+        @foreach (var cat in Model.Categorias)
+        {
+            <tr>
+                <td>@cat.Nome</td>
+                <td>
+                    <form method="post" asp-page-handler="Remover" asp-route-id="@cat.Id" style="display:inline;">
+                        <button type="submit" class="btn-danger">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
