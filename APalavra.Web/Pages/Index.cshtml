@@ -1,36 +1,13 @@
-@page
+@page "/"
 @model APalavra.Web.Pages.IndexModel
 @{
-    ViewData["Title"] = "APalavra";
+    ViewData["Title"] = "Início";
 }
-
-<section class="hero">
-    <h2>Bem-vindo ao APalavra</h2>
+<div class="hero">
+    <h1>Bem-vindo ao APalavra</h1>
     <p>Um espaço dedicado à Palavra, com reflexões para edificação espiritual.</p>
     <div class="hero-links">
-        <a asp-page="/Palavra/Index" class="btn-primary">Ver Palavras</a>
-        <a asp-page="/Livro/Index" class="btn-secondary">Acessar o Livro</a>
+        <a href="/palavras" class="btn-primary">Ver Palavras</a>
+        <a href="/livro" class="btn-secondary">Acessar o Livro</a>
     </div>
-</section>
-
-@if (Model.UltimasPalavras.Any())
-{
-    <section class="recent-words">
-        <h3>Últimas Palavras</h3>
-        @foreach (var p in Model.UltimasPalavras)
-        {
-            <div class="palavra">
-                <div class="marker"></div>
-                <div class="content">
-                    <div class="titulo">@p.Titulo</div>
-                    <div class="texto">@p.Conteudo.Substring(0, Math.Min(150, p.Conteudo.Length))...</div>
-                    <div class="meta">
-                        <span>@p.Categoria?.Nome</span>
-                        <span>@p.DataCriacao.ToString("dd/MM/yyyy")</span>
-                    </div>
-                </div>
-            </div>
-        }
-        <a asp-page="/Palavra/Index" class="btn-link">Ver todas →</a>
-    </section>
-}
+</div>

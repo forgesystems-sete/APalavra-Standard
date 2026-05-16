@@ -1,0 +1,21 @@
+@page "/admin/palavras/gerenciar/{id:int?}"
+@model APalavra.Web.Pages.Admin.Palavras.GerenciarModel
+@{ ViewData["Title"] = Model.Palavra.Id == 0 ? "Nova Palavra" : "Editar Palavra"; }
+<div class="content">
+    <h1 class="dash-title">@(Model.Palavra.Id == 0 ? "➕ Nova Palavra" : "✏️ Editar Palavra")</h1>
+    @if (!string.IsNullOrEmpty(Model.Erro)) { <div class="alert-error">@Model.Erro</div> }
+    <form method="post" class="form-card">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Palavra.Id" />
+        <div class="input-group"><label>Título</label><input asp-for="Palavra.Titulo" required maxlength="200" /></div>
+        <div class="input-group"><label>Categoria</label>
+            <select asp-for="Palavra.CategoriaId" asp-items="Model.Categorias" required>
+                <option value="">Selecione</option>
+            </select>
+        </div>
+        <div class="input-group"><label>Conteúdo</label><textarea asp-for="Palavra.Conteudo" rows="8" required></textarea></div>
+        <div class="input-group"><input asp-for="Palavra.Publicado" type="checkbox" /> <label>Publicar imediatamente</label></div>
+        <button type="submit" class="btn-entrar">💾 Salvar</button>
+        <a asp-page="Index" class="btn-secondary">Cancelar</a>
+    </form>
+</div>

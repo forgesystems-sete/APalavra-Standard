@@ -1,29 +1,11 @@
-@page
+@page "/admin"
 @model APalavra.Web.Pages.Admin.IndexModel
-@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin,Editor")]
-@{
-    ViewData["Title"] = "Painel Admin";
-}
-
-<h1>Dashboard</h1>
-<div class="metrics-grid">
-    <div class="metric-card">📖 <strong>@Model.TotalPalavras</strong> Palavras</div>
-    <div class="metric-card">📁 <strong>@Model.TotalCategorias</strong> Categorias</div>
-    <div class="metric-card">💬 <strong>@Model.ComentariosPendentes</strong> Pendentes</div>
-</div>
-
-<div class="bottom-row">
-    <div class="recent-card">
-        <h2>Últimas Palavras</h2>
-        <ul>
-            @foreach (var p in Model.UltimasPalavras)
-            {
-                <li><a asp-page="/Admin/Palavras" asp-route-id="@p.Id">@p.Titulo</a> (@p.DataCriacao.ToString("dd/MM"))</li>
-            }
-        </ul>
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="dashboard">
+    <h1 class="dash-title">Dashboard</h1>
+    <div class="metrics-grid">
+        <div class="metric-card"><span class="metric-icon">📖</span><span class="metric-value">@Model.TotalPalavras</span><span class="metric-label">Palavras</span></div>
+        <div class="metric-card"><span class="metric-icon">📁</span><span class="metric-value">@Model.TotalCategorias</span><span class="metric-label">Categorias</span></div>
     </div>
-    <div class="shortcuts-card">
-        <a asp-page="/Admin/Palavras" asp-page-handler="Nova" class="shortcut-btn">➕ Nova Palavra</a>
-        <a asp-page="/Admin/Categorias" class="shortcut-btn">📁 Categorias</a>
-    </div>
+    <div><a href="/admin/palavras">➕ Palavras</a> <a href="/admin/categorias">📁 Categorias</a></div>
 </div>

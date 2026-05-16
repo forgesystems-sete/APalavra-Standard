@@ -1,0 +1,26 @@
+@page "/admin/palavras"
+@model APalavra.Web.Pages.Admin.Palavras.IndexModel
+@{ ViewData["Title"] = "Gerenciar Palavras"; }
+<div class="content">
+    <h1 class="dash-title">📖 Gerenciar Palavras</h1>
+    @if (!string.IsNullOrEmpty(Model.Mensagem)) { <div class="alert">@Model.Mensagem</div> }
+    <div style="margin-bottom:20px;"><a asp-page="Gerenciar" class="btn-primary">➕ Nova Palavra</a></div>
+    <table style="width:100%;">
+        <thead><tr><th>Título</th><th>Categoria</th><th>Data</th><th>Ações</th></tr></thead>
+        <tbody>
+            @foreach (var p in Model.Palavras)
+            {
+                <tr>
+                    <td>@p.Titulo</td><td>@p.Categoria?.Nome</td><td>@p.DataCriacao.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-page="Gerenciar" asp-route-id="@p.Id">✏️</a>
+                        <form method="post" asp-page-handler="Excluir" asp-route-id="@p.Id" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" style="border:none;background:none;color:#c0392b;cursor:pointer;">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

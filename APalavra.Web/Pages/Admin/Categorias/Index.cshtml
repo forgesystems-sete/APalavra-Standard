@@ -1,0 +1,26 @@
+@page "/admin/categorias"
+@model APalavra.Web.Pages.Admin.Categorias.IndexModel
+@{ ViewData["Title"] = "Categorias"; }
+<div class="content">
+    <h1 class="dash-title">📁 Categorias</h1>
+    @if (!string.IsNullOrEmpty(Model.Mensagem)) { <div class="alert">@Model.Mensagem</div> }
+    <div style="margin-bottom:20px;"><a asp-page="Gerenciar" class="btn-primary">➕ Nova Categoria</a></div>
+    <table style="width:100%;">
+        <thead><tr><th>Nome</th><th>Slug</th><th>Ações</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Categorias)
+            {
+                <tr>
+                    <td>@c.Nome</td><td>@c.Slug</td>
+                    <td>
+                        <a asp-page="Gerenciar" asp-route-id="@c.Id">✏️</a>
+                        <form method="post" asp-page-handler="Excluir" asp-route-id="@c.Id" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" style="border:none;background:none;color:#c0392b;cursor:pointer;">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

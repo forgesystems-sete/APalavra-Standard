@@ -1,0 +1,14 @@
+@page "/admin/categorias/gerenciar/{id:int?}"
+@model APalavra.Web.Pages.Admin.Categorias.GerenciarModel
+@{ ViewData["Title"] = Model.Categoria.Id == 0 ? "Nova Categoria" : "Editar Categoria"; }
+<div class="content">
+    <h1 class="dash-title">@(Model.Categoria.Id == 0 ? "➕ Nova Categoria" : "✏️ Editar Categoria")</h1>
+    @if (!string.IsNullOrEmpty(Model.Erro)) { <div class="alert-error">@Model.Erro</div> }
+    <form method="post" class="form-card">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Categoria.Id" />
+        <div class="input-group"><label>Nome</label><input asp-for="Categoria.Nome" required maxlength="100" /></div>
+        <button type="submit" class="btn-entrar">💾 Salvar</button>
+        <a asp-page="Index" class="btn-secondary">Cancelar</a>
+    </form>
+</div>

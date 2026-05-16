@@ -1,0 +1,22 @@
+@page "/comunidade"
+@model APalavra.Web.Pages.ComunidadeModel
+@{ ViewData["Title"] = "Comunidade"; }
+<div class="content">
+    <h1 class="dash-title">💬 Comunidade</h1>
+    <div class="telegram-box">
+        <div class="telegram-icon">💬</div>
+        <div class="telegram-text">
+            <h2>Grupo no Telegram</h2>
+            <p>Participe da nossa comunidade cristã no Telegram.</p>
+        </div>
+        <a href="https://t.me/seuGrupo" class="btn-telegram">Entrar no Grupo</a>
+    </div>
+    <div class="form-card">
+        <h3>Deixe sua mensagem</h3>
+        <form>
+            <label>Nome</label><input type="text" />
+            <label>Mensagem</label><textarea rows="4"></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</div>

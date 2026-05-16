@@ -1,28 +1,26 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using APalavra.Domain.Entities;
 using APalavra.Application.Services;
 
 namespace APalavra.Web.Pages.Admin;
 
-[Authorize(Roles = "Admin,Editor")]
+[Authorize(Roles = "Admin")]
 public class IndexModel : PageModel
 {
-    private readonly PalavraService _svc;
-
-    public IndexModel(PalavraService svc) => _svc = svc;
-
+    private readonly PalavraService _palavraService;
+    private readonly CategoriaService _categoriaService;
     public int TotalPalavras { get; set; }
     public int TotalCategorias { get; set; }
-    public int ComentariosPendentes { get; set; }
-    public List<APalavra.Domain.Entities.Palavra> UltimasPalavras { get; set; } = new();
+
+    public IndexModel(PalavraService palavraService, CategoriaService categoriaService)
+    {
+        _palavraService = palavraService;
+        _categoriaService = categoriaService;
+    }
 
     public async Task OnGetAsync()
     {
-        var todas = await _svc.ObterPublicadasAsync();
-        TotalPalavras = todas.Count;
-        UltimasPalavras = todas.OrderByDescending(p => p.DataCriacao).Take(5).ToList();
-        TotalCategorias = todas.Select(p => p.Categoria?.Nome).Distinct().Count();
-        ComentariosPendentes = 0; // integrar com ComentarioService
+        TotalPalavras = (await _palavraService.ObterTodasAsync()).Count;
+        TotalCategorias = (await _categoriaService.ObterTodasAsync()).Count;
     }
 }

@@ -10,8 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ── Banco de dados (MariaDB / SQLite) ────────────────────
 var provider = builder.Configuration["DatabaseProvider"] ?? "SQLite";
-var connStr = builder.Configuration.GetConnectionString("Default")
-               ?? "Data Source=apalavra-standard.db";
+var connStr = builder.Configuration.GetConnectionString("Default") ?? "Data Source=apalavra-standard.db";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
@@ -24,7 +23,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseSqlite(connStr);
 });
 
-// ── Autenticação por cookie (sem Identity UI) ─────────────
+// ── Autenticação por cookie ──────────────────────────────
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -32,8 +31,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LogoutPath = "/Admin/Logout";
         options.AccessDeniedPath = "/Admin/Login";
         options.Cookie.HttpOnly = true;
-        options.Cookie.SameSite = SameSiteMode.Strict;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
         options.ExpireTimeSpan = TimeSpan.FromHours(4);
         options.SlidingExpiration = true;
     });
@@ -92,7 +91,7 @@ app.UseAuthorization();
 // ── Mapeamento de Razor Pages ────────────────────────────
 app.MapRazorPages();
 
-// ── Porta dinâmica (Railway / Render / Fly.io) ───────────
+// ── Porta dinâmica ───────────────────────────────────────
 var port = Environment.GetEnvironmentVariable("PORT") ?? "10002";
 app.Urls.Add($"http://0.0.0.0:{port}");
 
@@ -102,7 +101,7 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
 
-    if (!db.Usuarios.Any())
+    if (!await db.Usuarios.AnyAsync())
     {
         db.Usuarios.Add(new APalavra.Domain.Entities.Usuario
         {
@@ -112,13 +111,21 @@ using (var scope = app.Services.CreateScope())
             Papel = APalavra.Domain.Entities.PapelUsuario.Admin,
             Ativo = true
         });
-        db.SaveChanges();
+        await db.SaveChangesAsync();
     }
 
-    if (!db.Categorias.Any())
+    if (!await db.Categorias.AnyAsync())
     {
-        db.Categorias.Add(new APalavra.Domain.Entities.Categoria { Nome = "Reflexão" });
-        db.SaveChanges();
+        db.Categorias.AddRange(
+            new APalavra.Domain.Entities.Categoria { Nome = "Reflexão",   Slug = "reflexao" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Esperança",  Slug = "esperanca" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Fé",         Slug = "fe" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Amor",       Slug = "amor" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Graça",      Slug = "graca" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Oração",     Slug = "oracao" },
+            new APalavra.Domain.Entities.Categoria { Nome = "Sabedoria",  Slug = "sabedoria" }
+        );
+        await db.SaveChangesAsync();
     }
 }
 
