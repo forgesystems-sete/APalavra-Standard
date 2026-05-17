@@ -1,38 +1,49 @@
 @page "/palavras"
 @model APalavra.Web.Pages.Palavra.IndexModel
-@{
-    ViewData["Title"] = "Palavras";
-}
+@{ ViewData["Title"] = "Palavras"; }
 
-<section class="search-section">
-    <form method="get" class="search-bar">
-        <input type="text" name="busca" placeholder="Buscar por título ou conteúdo..." value="@Model.Busca" />
-        <button type="submit">Buscar</button>
+<div class="content">
+    <h1 class="dash-title">📖 Palavras</h1>
+
+    <form method="get" style="margin-bottom:24px; display:flex; gap:8px;">
+        <input name="busca" value="@Model.Busca" placeholder="Buscar palavras..." 
+               style="flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:10px; border-radius:6px;" />
+        <button type="submit" class="btn-entrar">🔍 Buscar</button>
     </form>
-</section>
 
-@if (!Model.Palavras.Any())
-{
-    <p class="empty">Nenhuma palavra encontrada.</p>
-}
-else
-{
-    foreach (var grupo in Model.Agrupado)
+    @if (!Model.Palavras.Any())
     {
-        <h2 class="section-title">@grupo.Key</h2>
-        foreach (var p in grupo)
+        <p style="color:var(--muted);">Nenhuma palavra encontrada.</p>
+    }
+    else
+    {
+        @foreach (var grupo in Model.Agrupado)
         {
-            <div class="palavra">
-                <div class="marker"></div>
-                <div class="content">
-                    <div class="titulo">@p.Titulo</div>
-                    <div class="texto">@p.Conteudo.Substring(0, Math.Min(200, p.Conteudo.Length))...</div>
-                    <div class="acoes">
-                        <a asp-page="/Palavra/Detalhes" asp-route-id="@p.Id" class="btn-link">Ler mais →</a>
-                        <span class="cross-icon @(Model.Curtidas.ContainsKey(p.Id) && Model.Curtidas[p.Id] ? "liked" : "")">✝️ @Model.Contadores.GetValueOrDefault(p.Id, 0)</span>
+            <h2 style="color:var(--primary); margin:24px 0 12px;">@grupo.Key</h2>
+            @foreach (var p in grupo)
+            {
+                <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:12px;">
+                    <div style="font-size:16px; font-weight:bold;">@p.Titulo</div>
+                    <div style="color:var(--muted); font-size:14px; margin-top:8px;">
+                        @(p.Conteudo.Length > 200 ? p.Conteudo[..200] + "..." : p.Conteudo)
+                    </div>
+                    <div style="display:flex; gap:12px; margin-top:8px; font-size:12px; color:var(--muted); align-items:center;">
+                        <span>@p.Categoria?.Nome</span>
+                        <span>@p.DataCriacao.ToString("dd/MM/yyyy")</span>
+                        <span style="margin-left:auto; display:flex; align-items:center; gap:4px;">
+                            <form method="post" asp-page-handler="Curtir" asp-route-palavraId="@p.Id" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" style="border:none;background:none;cursor:pointer;font-size:20px;
+                                    @(Model.Curtidas.GetValueOrDefault(p.Id) ? "color:#c0392b;" : "color:var(--muted);")"
+                                    title="@(Model.Curtidas.GetValueOrDefault(p.Id) ? "Descurtir" : "Curtir")">
+                                    ✝️
+                                </button>
+                            </form>
+                            <span>@Model.Contadores.GetValueOrDefault(p.Id, 0)</span>
+                        </span>
                     </div>
                 </div>
-            </div>
+            }
         }
     }
-}
+</div>

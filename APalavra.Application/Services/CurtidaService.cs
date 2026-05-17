@@ -9,10 +9,25 @@ public class CurtidaService
 
     public CurtidaService(ICurtidaRepository repo) => _repo = repo;
 
-    public async Task<(int count, bool liked)> ToggleAsync(string ip, string? userAgent, int? palavraId, int? comentarioId)
+    public async Task<int> ObterContagemAsync(int? palavraId = null, int? comentarioId = null)
     {
-        var liked = await _repo.VerificarAsync(ip, palavraId, comentarioId);
-        if (liked)
+        if (palavraId.HasValue)
+            return await _repo.ContarPorPalavraAsync(palavraId.Value);
+        if (comentarioId.HasValue)
+            return await _repo.ContarPorComentarioAsync(comentarioId.Value);
+        return 0;
+    }
+
+    public async Task<bool> VerificarCurtidaAsync(string ip, int? palavraId = null, int? comentarioId = null)
+    {
+        return await _repo.VerificarAsync(ip, palavraId, comentarioId);
+    }
+
+    public async Task<(int count, bool curtiu)> ToggleAsync(string ip, string? userAgent, int? palavraId, int? comentarioId)
+    {
+        bool jaCurtiu = await _repo.VerificarAsync(ip, palavraId, comentarioId);
+        
+        if (jaCurtiu)
         {
             await _repo.RemoverAsync(ip, palavraId, comentarioId);
         }
@@ -27,10 +42,7 @@ public class CurtidaService
             });
         }
 
-        int count = palavraId.HasValue
-            ? await _repo.ContarPorPalavraAsync(palavraId.Value)
-            : await _repo.ContarPorComentarioAsync(comentarioId!.Value);
-
-        return (count, !liked);
+        int count = await ObterContagemAsync(palavraId, comentarioId);
+        return (count, !jaCurtiu);
     }
 }

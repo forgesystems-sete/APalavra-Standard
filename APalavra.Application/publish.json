@@ -1,0 +1,5 @@
+/home/forgecomputer/Modelos/APalavra-Standard/APalavra.Web/Pages/Palavra/Index.cshtml.cs(23,9): warning CS8619: Nullability of reference types in value of type 'ILookup<string, Palavra>' doesn't match target type 'ILookup<string?, Palavra>'. [/home/forgecomputer/Modelos/APalavra-Standard/APalavra.Web/APalavra.Web.csproj]
+/home/forgecomputer/Modelos/APalavra-Standard/APalavra.Web/Pages/Palavra/Index.cshtml.cs(35,20): warning CS8619: Nullability of reference types in value of type 'ILookup<string, Palavra>' doesn't match target type 'ILookup<string?, Palavra>'. [/home/forgecomputer/Modelos/APalavra-Standard/APalavra.Web/APalavra.Web.csproj]
+    2 Warning(s)
+    0 Error(s)
+
